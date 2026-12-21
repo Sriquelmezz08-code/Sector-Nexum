@@ -1,0 +1,1813 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sector Nexum — Copa Nébula V8</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        nova: { 950: '#040a16', 900: '#07142b', 800: '#0c2142', 700: '#13315e' },
+                        nexum: { 400: '#2dd4bf', 500: '#14b8a6', 600: '#0d9488' },
+                        alola: { gold: '#f59e0b', light: '#fcd34d', emerald: '#10b981', coral: '#fb7185', violet: '#8b5cf6', sun: '#fb923c', moon: '#818cf8' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes twilightShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(6deg); }
+        }
+        @keyframes waveShimmer {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        body {
+            background: linear-gradient(135deg, #040a16 0%, #071936 32%, #13163b 65%, #071c30 100%);
+            background-size: 250% 250%;
+            animation: twilightShift 18s ease infinite;
+            background-attachment: fixed;
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(245, 158, 11, 0.16) 0%, transparent 38%),
+                radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.18) 0%, transparent 40%),
+                radial-gradient(circle at 82% 82%, rgba(251, 113, 133, 0.12) 0%, transparent 38%),
+                radial-gradient(circle at 18% 85%, rgba(45, 212, 191, 0.14) 0%, transparent 42%);
+        }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #07142b; }
+        ::-webkit-scrollbar-thumb { background: #13315e; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #2dd4bf; }
+        .glass-panel {
+            background: rgba(8, 22, 46, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(45, 212, 191, 0.22);
+            box-shadow: 0 12px 32px -12px rgba(4, 10, 22, 0.75), inset 0 1px 0 rgba(252, 211, 77, 0.08);
+        }
+        .alola-float { animation: floatSlow 9s ease-in-out infinite; }
+        .alola-wave-track {
+            display: flex;
+            width: 200%;
+            animation: waveShimmer 14s linear infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-alola-gold/30 selection:text-alola-light">
+
+    <!-- Floating Alola Hibiscus Watermarks -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden opacity-[0.07]" aria-hidden="true">
+        <svg class="alola-float w-48 h-48 absolute -top-6 -left-6 text-alola-coral" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M50 50 C30 20 10 35 25 55 C5 65 20 88 45 72 C50 95 75 90 70 65 C95 65 92 38 68 42 C78 18 52 10 50 50 Z"/>
+            <circle cx="50" cy="50" r="7" fill="#fcd34d"/>
+        </svg>
+        <svg class="alola-float w-56 h-56 absolute bottom-10 -right-10 text-alola-light" style="animation-delay: -3s;" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M50 50 C30 20 10 35 25 55 C5 65 20 88 45 72 C50 95 75 90 70 65 C95 65 92 38 68 42 C78 18 52 10 50 50 Z"/>
+            <circle cx="50" cy="50" r="7" fill="#fb7185"/>
+        </svg>
+    </div>
+
+    <!-- AUTH SCREEN (LOGIN / REGISTER) -->
+    <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-nova-950 p-4 overflow-y-auto" style="background-image: radial-gradient(circle at 20% 20%, rgba(245,158,11,0.20) 0%, transparent 45%), radial-gradient(circle at 80% 18%, rgba(129,140,248,0.22) 0%, transparent 45%), radial-gradient(circle at 50% 85%, rgba(45,212,191,0.16) 0%, transparent 48%);">
+        <!-- Corner Palm Silhouettes -->
+        <svg class="fixed top-0 left-0 w-44 h-44 text-teal-500/15 pointer-events-none" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+            <path d="M0 0 C35 5 65 22 92 52 C68 40 42 35 16 34 C44 48 64 68 78 96 C54 74 30 58 0 50 Z"/>
+        </svg>
+        <svg class="fixed bottom-0 right-0 w-48 h-48 text-alola-gold/15 pointer-events-none rotate-180" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+            <path d="M0 0 C35 5 65 22 92 52 C68 40 42 35 16 34 C44 48 64 68 78 96 C54 74 30 58 0 50 Z"/>
+        </svg>
+
+        <div class="glass-panel max-w-md w-full rounded-3xl p-7 sm:p-8 shadow-2xl border border-alola-gold/30 relative overflow-hidden my-auto">
+            <div class="absolute -top-12 -right-12 w-36 h-36 bg-alola-moon/20 rounded-full blur-2xl pointer-events-none"></div>
+            <div class="absolute -bottom-12 -left-12 w-36 h-36 bg-alola-gold/20 rounded-full blur-2xl pointer-events-none"></div>
+
+            <!-- Hibiscus Corner Accent -->
+            <svg class="w-10 h-10 absolute top-4 right-4 text-alola-coral/70 pointer-events-none" viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+                <path d="M50 50 C30 20 10 35 25 55 C5 65 20 88 45 72 C50 95 75 90 70 65 C95 65 92 38 68 42 C78 18 52 10 50 50 Z"/>
+                <circle cx="50" cy="50" r="8" fill="#fcd34d"/>
+            </svg>
+
+            <div class="relative text-center">
+                <!-- Sun & Moon Crest -->
+                <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-alola-gold via-alola-coral to-alola-violet flex items-center justify-center shadow-lg shadow-alola-gold/30 border border-alola-light/40 mb-4">
+                    <svg class="w-10 h-10 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <circle cx="28" cy="32" r="13" fill="rgba(252,211,77,0.9)" stroke="#fff"/>
+                        <path d="M40 16 A16 16 0 1 0 48 44 A12 12 0 1 1 40 16 Z" fill="rgba(165,180,252,0.95)" stroke="#fff"/>
+                        <path d="M12 52 Q24 46 32 52 T52 52" stroke="#99f6e4" stroke-width="3" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <span class="inline-block px-2.5 py-0.5 mb-2 rounded-full bg-alola-gold/15 border border-alola-gold/35 text-[10px] font-bold uppercase tracking-widest text-alola-light">
+                    Puerta de Embarque · S.S. Nova
+                </span>
+                <h1 class="text-2xl font-extrabold tracking-tight bg-gradient-to-r from-alola-light via-white to-nexum-400 bg-clip-text text-transparent">
+                    Sector Nexum
+                </h1>
+                <p class="text-xs font-semibold uppercase tracking-widest text-alola-coral/90 mt-1">
+                    Copa Nébula V8 · Travesía Alola
+                </p>
+
+                <!-- Toggle Login / Register -->
+                <div class="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-nova-950/90 border border-slate-700/70 mt-6 mb-5">
+                    <button type="button" id="btn-auth-mode-login" onclick="setAuthMode('login')" class="py-2 rounded-lg text-xs font-bold transition bg-nexum-500 text-nova-950 shadow">
+                        Iniciar Sesión
+                    </button>
+                    <button type="button" id="btn-auth-mode-register" onclick="setAuthMode('register')" class="py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white">
+                        Registrarse
+                    </button>
+                </div>
+
+                <!-- LOGIN FORM -->
+                <form id="login-form" onsubmit="handleFirebaseLogin(event)" class="space-y-3.5 text-left">
+                    <div>
+                        <label for="login-email" class="block text-xs font-semibold text-slate-300 mb-1">Correo electrónico</label>
+                        <input type="email" id="login-email" required placeholder="entrenador@nexum.gg" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label for="login-password" class="block text-xs font-semibold text-slate-300 mb-1">Contraseña</label>
+                        <input type="password" id="login-password" required placeholder="••••••••" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                    </div>
+                    <p id="login-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-500/30 rounded-lg p-2"></p>
+                    <button type="submit" id="login-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-nexum-500 via-cyan-500 to-blue-600 hover:from-nexum-400 hover:to-blue-500 text-nova-950 font-extrabold text-sm shadow-lg shadow-nexum-500/25 transition flex items-center justify-center gap-2">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
+                        Entrar al Sector
+                    </button>
+                </form>
+
+                <!-- REGISTER FORM -->
+                <form id="register-form" onsubmit="handleFirebaseRegister(event)" class="hidden space-y-3 text-left">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="reg-name" class="block text-xs font-semibold text-slate-300 mb-1">Nombre Entrenador *</label>
+                            <input type="text" id="reg-name" required placeholder="Ej: SoulFast" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3 py-2 text-sm text-white placeholder-slate-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="reg-code" class="block text-xs font-semibold text-slate-300 mb-1">Código (N-001..N-020) *</label>
+                            <select id="reg-code" required class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3 py-2 text-sm text-white outline-none transition"></select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="reg-email" class="block text-xs font-semibold text-slate-300 mb-1">Correo electrónico *</label>
+                        <input type="email" id="reg-email" required placeholder="entrenador@nexum.gg" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label for="reg-password" class="block text-xs font-semibold text-slate-300 mb-1">Contraseña (mín. 6 caract.) *</label>
+                        <input type="password" id="reg-password" required minlength="6" placeholder="••••••••" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label for="reg-sector-key" class="block text-xs font-semibold text-alola-light mb-1">Clave de Verificación del Sector *</label>
+                        <input type="password" id="reg-sector-key" required placeholder="Clave secreta del Sector Nexum" class="w-full rounded-xl bg-nova-950/90 border border-alola-gold/40 focus:border-alola-light px-3.5 py-2 text-sm text-white placeholder-slate-500 outline-none transition">
+                    </div>
+                    <p id="reg-error" class="hidden text-xs text-rose-400 bg-rose-950/50 border border-rose-500/30 rounded-lg p-2"></p>
+                    <button type="submit" id="reg-submit-btn" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-nexum-500 hover:from-emerald-400 hover:to-nexum-400 text-nova-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                        Crear Cuenta y Entrar
+                    </button>
+                </form>
+
+                <p class="text-[11px] text-slate-500 mt-5">Sincronización permanente en la nube · Tripulación N-001 a N-020</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <div id="app-wrapper" class="hidden flex-col min-h-screen">
+
+        <!-- Header -->
+        <header class="sticky top-0 z-30 glass-panel border-b border-alola-gold/25 shadow-lg shadow-nova-950/60 overflow-hidden">
+            <!-- Subtle tropical corner palm -->
+            <svg class="absolute -top-3 -right-4 w-32 h-32 text-alola-gold/10 pointer-events-none rotate-90" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+                <path d="M0 0 C35 5 65 22 92 52 C68 40 42 35 16 34 C44 48 64 68 78 96 C54 74 30 58 0 50 Z"/>
+            </svg>
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                    <!-- Branding -->
+                    <div class="flex items-center gap-3">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-alola-gold via-alola-coral to-alola-violet flex items-center justify-center shadow-lg shadow-alola-gold/25 border border-alola-light/40 shrink-0">
+                            <svg class="w-8 h-8 text-white" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <circle cx="28" cy="32" r="13" fill="rgba(252,211,77,0.9)" stroke="#fff"/>
+                                <path d="M40 16 A16 16 0 1 0 48 44 A12 12 0 1 1 40 16 Z" fill="rgba(165,180,252,0.95)" stroke="#fff"/>
+                                <path d="M12 52 Q24 46 32 52 T52 52" stroke="#99f6e4" stroke-width="3" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight bg-gradient-to-r from-alola-light via-white to-nexum-400 bg-clip-text text-transparent">
+                                    Sector Nexum — Copa Nébula V8
+                                </h1>
+                                <span class="px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wider rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                    Nube en Vivo
+                                </span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-200/85 flex items-center gap-1.5 mt-0.5">
+                                <i data-lucide="sun-moon" class="w-3.5 h-3.5 text-alola-light"></i>
+                                S.S. Nova — Travesía Alola · Tablón Público Permanente
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- User Profile & Logout -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-nova-900/90 border border-nexum-500/30 text-xs">
+                            <i data-lucide="user-check" class="w-4 h-4 text-nexum-400"></i>
+                            <span id="header-user-code" class="font-mono font-bold text-alola-light">N-000</span>
+                            <span class="text-slate-500">|</span>
+                            <span id="header-user-name" class="font-semibold text-white">Entrenador</span>
+                        </div>
+                        <button onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-nova-800/90 hover:bg-alola-gold/20 text-alola-light border border-alola-gold/30 transition shadow-sm" title="Descargar respaldo completo en JSON">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            <span class="hidden sm:inline">Respaldo JSON</span>
+                        </button>
+                        <button onclick="handleLogout()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-rose-950/60 hover:bg-rose-900/80 text-rose-300 border border-rose-500/30 transition shadow-sm" title="Cerrar sesión">
+                            <i data-lucide="log-out" class="w-4 h-4"></i>
+                            <span>Cerrar Sesión</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Live KPIs -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-4 pt-3 border-t border-white/10">
+                    <div class="rounded-xl bg-nova-900/70 border border-amber-500/25 px-3 py-2 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium">Buscando (Wishlist)</p>
+                            <p id="stat-wanted" class="text-lg sm:text-xl font-bold text-amber-300">0</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-amber-500/15 flex items-center justify-center text-amber-300">
+                            <i data-lucide="search" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-nova-900/70 border border-emerald-500/25 px-3 py-2 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium">Ofreciendo</p>
+                            <p id="stat-offered" class="text-lg sm:text-xl font-bold text-emerald-300">0</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/15 flex items-center justify-center text-emerald-300">
+                            <i data-lucide="gift" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-nova-900/70 border border-cyan-500/25 px-3 py-2 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium">Objetos Activos</p>
+                            <p id="stat-items" class="text-lg sm:text-xl font-bold text-nexum-400">0</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-nexum-500/15 flex items-center justify-center text-nexum-400">
+                            <i data-lucide="package" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-nova-900/70 border border-alola-gold/20 px-3 py-2 flex items-center justify-between">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium">MTs Registradas</p>
+                            <p id="stat-mts" class="text-lg sm:text-xl font-bold text-alola-light">0</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-alola-gold/15 flex items-center justify-center text-alola-light">
+                            <i data-lucide="disc" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-nova-900/70 border border-violet-500/25 px-3 py-2 flex items-center justify-between col-span-2 sm:col-span-1">
+                        <div>
+                            <p class="text-[11px] text-slate-400 font-medium">Entrenadores Activos</p>
+                            <p id="stat-members" class="text-lg sm:text-xl font-bold text-violet-300">0</p>
+                        </div>
+                        <div class="w-8 h-8 rounded-lg bg-violet-500/15 flex items-center justify-center text-violet-300">
+                            <i data-lucide="users" class="w-4 h-4"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Shimmering Alola Ocean Wave Divider -->
+            <div class="w-full h-2 overflow-hidden relative opacity-70" aria-hidden="true">
+                <div class="alola-wave-track h-full">
+                    <svg class="w-1/2 h-full" viewBox="0 0 1200 12" preserveAspectRatio="none">
+                        <path d="M0,6 Q150,0 300,6 T600,6 T900,6 T1200,6 L1200,12 L0,12 Z" fill="url(#alolaWaveGrad)"/>
+                        <defs>
+                            <linearGradient id="alolaWaveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                                <stop offset="0%" stop-color="#f59e0b"/>
+                                <stop offset="35%" stop-color="#fb7185"/>
+                                <stop offset="65%" stop-color="#2dd4bf"/>
+                                <stop offset="100%" stop-color="#818cf8"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                    <svg class="w-1/2 h-full" viewBox="0 0 1200 12" preserveAspectRatio="none">
+                        <path d="M0,6 Q150,0 300,6 T600,6 T900,6 T1200,6 L1200,12 L0,12 Z" fill="url(#alolaWaveGrad)"/>
+                    </svg>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+                    <i data-lucide="history" class="w-4 h-4"></i>
+                    Resumen / Historial
+                </button>
+            </nav>
+
+            <!-- Datalist for Alola / USUM TMs -->
+            <datalist id="alola-tms">
+                <option value="MT01 Avivar"><option value="MT02 Garra Dragón"><option value="MT03 Psicocarga"><option value="MT04 Paz Mental"><option value="MT05 Rugido">
+                <option value="MT06 Tóxico"><option value="MT07 Granizo"><option value="MT08 Corpulencia"><option value="MT09 Carga Tóxica"><option value="MT10 Poder Oculto">
+                <option value="MT11 Día Soleado"><option value="MT12 Mofa"><option value="MT13 Rayo Hielo"><option value="MT14 Ventisca"><option value="MT15 Hiperrayo">
+                <option value="MT16 Pantalla de Luz"><option value="MT17 Protección"><option value="MT18 Danza Lluvia"><option value="MT19 Respiro"><option value="MT20 Velo Sagrado">
+                <option value="MT21 Frustración"><option value="MT22 Rayo Solar"><option value="MT23 Antiaéreo"><option value="MT24 Rayo"><option value="MT25 Trueno">
+                <option value="MT26 Terremoto"><option value="MT27 Retribución"><option value="MT28 Chupavidas"><option value="MT29 Psíquico"><option value="MT30 Bola Sombra">
+                <option value="MT31 Demolición"><option value="MT32 Doble Equipo"><option value="MT33 Reflejo"><option value="MT34 Onda Tóxica"><option value="MT35 Lanzallamas">
+                <option value="MT36 Bomba Lodo"><option value="MT37 Tormenta Arena"><option value="MT38 Llamarada"><option value="MT39 Tumba Rocas"><option value="MT40 Golpe Aéreo">
+                <option value="MT41 Tormento"><option value="MT42 Imagen"><option value="MT43 Nitrocarga"><option value="MT44 Descanso"><option value="MT45 Atracción">
+                <option value="MT46 Ladrón"><option value="MT47 Puntapié"><option value="MT48 Canon"><option value="MT49 Eco Voz"><option value="MT50 Sofoco">
+                <option value="MT51 Ala de Acero"><option value="MT52 Onda Certera"><option value="MT53 Energibola"><option value="MT54 Falsotortazo"><option value="MT55 Escaldar">
+                <option value="MT56 Lanzamiento"><option value="MT57 Rayo Carga"><option value="MT58 Caída Libre"><option value="MT59 Giro Vil"><option value="MT60 Último Lugar">
+                <option value="MT61 Fuego Fatuo"><option value="MT62 Acróbata"><option value="MT63 Embargo"><option value="MT64 Explosión"><option value="MT65 Garra Umbría">
+                <option value="MT66 Vendetta"><option value="MT67 Cuerno Certero"><option value="MT68 Giga Impacto"><option value="MT69 Pulimento"><option value="MT70 Velo Aurora">
+                <option value="MT71 Roca Afilada"><option value="MT72 Voltiocambio"><option value="MT73 Onda Trueno"><option value="MT74 Giro Bola"><option value="MT75 Danza Espada">
+                <option value="MT76 Vuelo"><option value="MT77 Más Psique"><option value="MT78 Terratemblor"><option value="MT79 Vaho Gélido"><option value="MT80 Avalancha">
+                <option value="MT81 Tijera X"><option value="MT82 Cola Dragón"><option value="MT83 Acoso"><option value="MT84 Puya Nociva"><option value="MT85 Come Sueños">
+                <option value="MT86 Hierba Lazo"><option value="MT87 Contoneo"><option value="MT88 Sonámbulo"><option value="MT89 Ida y Vuelta"><option value="MT90 Sustituto">
+                <option value="MT91 Foco Resplandor"><option value="MT92 Espacio Raro"><option value="MT93 Voltio Cruel"><option value="MT94 Surf"><option value="MT95 Alarido">
+                <option value="MT96 Adaptación"><option value="MT97 Pulso Umbrío"><option value="MT98 Cascada"><option value="MT99 Brillo Mágico"><option value="MT100 Confidencia">
+            </datalist>
+
+            <!-- Datalist for Competitive & Alola/USUM Items -->
+            <datalist id="alola-items">
+                <option value="Restos"><option value="Vidaesfera"><option value="Pañuelo Elegido"><option value="Cinta Elegida"><option value="Gafas Elegidas">
+                <option value="Banda Focus"><option value="Chaleco Asalto"><option value="Seguro Debilidad"><option value="Casco Dentado"><option value="Toxisfera">
+                <option value="Llamasfera"><option value="Lodo Negro"><option value="Mineral Evolutivo"><option value="Bola Luminosa"><option value="Hueso Grueso">
+                <option value="Cinta Experto"><option value="Metrónomo"><option value="Periscopio"><option value="Garra Rápida"><option value="Botón Escape">
+                <option value="Tarjeta Roja"><option value="Globo Helio"><option value="Hierba Blanca"><option value="Hierba Mental"><option value="Hierba Única">
+                <option value="Baya Zidra"><option value="Baya Higog"><option value="Baya Pabaya"><option value="Baya Mango"><option value="Baya Guaya">
+                <option value="Baya Ango"><option value="Baya Ziuela"><option value="Baya Atania"><option value="Baya Yapati"><option value="Baya Aslac">
+                <option value="Chapa Plateada"><option value="Chapa Dorada"><option value="Cápsula Habilidad"><option value="Caramelo Raro"><option value="Más PP">
+                <option value="Piedra Fuego"><option value="Piedra Agua"><option value="Piedra Trueno"><option value="Piedra Hoja"><option value="Piedra Lunar">
+                <option value="Piedra Solar"><option value="Piedra Día"><option value="Piedra Noche"><option value="Piedra Alba"><option value="Piedra Hielo">
+                <option value="Escama Dragón"><option value="Revestimiento Metálico"><option value="Roca del Rey"><option value="Mejora"><option value="Discoxtraño">
+                <option value="Electrizador"><option value="Magmatizador"><option value="Protector"><option value="Telaterrible"><option value="Saco Bocina">
+                <option value="Dulce de Nata"><option value="Saquito Fragante"><option value="Garra Afilada"><option value="Colmillo Agudo"><option value="Piedra Oval">
+                <option value="Master Ball"><option value="Ente Ball"><option value="Peso Ball"><option value="Luna Ball"><option value="Amor Ball">
+                <option value="Amigo Ball"><option value="Nivel Ball"><option value="Cebo Ball"><option value="Rápida Ball"><option value="Lujo Ball">
+                <option value="Megapiedra"><option value="Cristal Z">
+            </datalist>
+
+            <!-- SECTION 1: TABLÓN GENERAL (BUSCO / OFREZCO) -->
+            <section id="section-board" class="space-y-6">
+                <!-- Publish Form -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="megaphone" class="w-5 h-5 text-nexum-400"></i>
+                            <span id="post-form-title">Publicar en el Tablón (Busco / Ofrezco)</span>
+                        </h2>
+                        <button type="button" id="post-cancel-edit-btn" onclick="cancelEditPost()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-nova-800 hover:bg-slate-700 text-slate-300 border border-slate-600/50 transition">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            Cancelar edición
+                        </button>
+                    </div>
+
+                    <form id="post-form" onsubmit="handlePostSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+                        <input type="hidden" id="post-edit-id" value="">
+
+                        <div class="lg:col-span-3">
+                            <label for="post-type" class="block text-xs font-medium text-slate-300 mb-1.5">Tipo de publicación *</label>
+                            <select id="post-type" required class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white outline-none transition">
+                                <option value="Busco">🔍 Busco (Wishlist)</option>
+                                <option value="Ofrezco">🎁 Ofrezco (Disponible)</option>
+                            </select>
+                        </div>
+                        <div class="lg:col-span-4">
+                            <label for="post-pokemon" class="block text-xs font-medium text-slate-300 mb-1.5">Pokémon / Objeto(s) *</label>
+                            <input type="text" id="post-pokemon" required placeholder="Ej: Rockruff, Popplio o Restos" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        </div>
+                        <div class="lg:col-span-5">
+                            <label for="post-notes" class="block text-xs font-medium text-slate-300 mb-1.5">Notas (naturaleza, habilidad, nivel, cantidad...)</label>
+                            <input type="text" id="post-notes" placeholder="Ej: Alegre, Ritmo Propio, Nv. 14+" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        </div>
+
+                        <div class="sm:col-span-2 lg:col-span-12 flex justify-end pt-1">
+                            <button type="submit" id="post-submit-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-nexum-500 to-violet-600 hover:from-nexum-400 hover:to-violet-500 text-white font-bold text-sm shadow-lg shadow-nexum-500/25 transition">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span id="post-submit-label">Publicar en el Tablón</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Unified Public Board -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i data-lucide="radio" class="w-4 h-4 text-emerald-400"></i>
+                            Tablón Público en Vivo
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="board-filter-type" onchange="renderBoard()" class="rounded-xl bg-nova-950/90 border border-slate-700 px-3 py-2 text-xs text-white outline-none">
+                                <option value="Todos">Todos (Busco y Ofrezco)</option>
+                                <option value="Busco">Solo Busco</option>
+                                <option value="Ofrezco">Solo Ofrezco</option>
+                            </select>
+                            <select id="board-filter-status" onchange="renderBoard()" class="rounded-xl bg-nova-950/90 border border-slate-700 px-3 py-2 text-xs text-white outline-none">
+                                <option value="Todos">Estado: Todos</option>
+                                <option value="Activo">Activos</option>
+                                <option value="Completado">Completados</option>
+                            </select>
+                            <div class="relative">
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="board-search" oninput="renderBoard()" placeholder="Buscar Pokémon o entrenador..." class="rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 outline-none w-48 sm:w-60">
+                            </div>
+                            <button onclick="exportBoardCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-nova-800 hover:bg-nexum-600/30 text-nexum-400 border border-nexum-500/30 transition">
+                                <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
+                                CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="board-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                    <div id="board-empty" class="hidden text-center py-10 text-slate-400 text-sm">
+                        No hay publicaciones que coincidan con tu filtro. ¡Sé el primero en publicar!
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 1B: INTERCAMBIOS DE OBJETOS (BUSCO / OFREZCO) -->
+            <section id="section-items" class="hidden space-y-6">
+                <!-- Publish Item Form -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="package-plus" class="w-5 h-5 text-nexum-400"></i>
+                            <span id="item-form-title">Publicar Objeto (Busco / Ofrezco)</span>
+                        </h2>
+                        <button type="button" id="item-cancel-edit-btn" onclick="cancelEditItem()" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-nova-800 hover:bg-slate-700 text-slate-300 border border-slate-600/50 transition">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            Cancelar edición
+                        </button>
+                    </div>
+
+                    <form id="item-form" onsubmit="handleItemSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-4">
+                        <input type="hidden" id="item-edit-id" value="">
+
+                        <div class="lg:col-span-3">
+                            <label for="item-type" class="block text-xs font-medium text-slate-300 mb-1.5">Tipo de publicación *</label>
+                            <select id="item-type" required class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white outline-none transition">
+                                <option value="Busco">🔍 Busco (Wishlist)</option>
+                                <option value="Ofrezco">🎁 Ofrezco (Disponible)</option>
+                            </select>
+                        </div>
+
+                        <div class="lg:col-span-4">
+                            <label for="item-name" class="block text-xs font-medium text-slate-300 mb-1.5">Nombre del objeto *</label>
+                            <input type="text" id="item-name" list="alola-items" required placeholder="Ej: Restos, Vidaesfera, Chapa Plateada..." class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        </div>
+
+                        <div class="lg:col-span-2">
+                            <label for="item-quantity" class="block text-xs font-medium text-slate-300 mb-1.5">Cantidad *</label>
+                            <input type="number" id="item-quantity" min="1" max="999" value="1" required class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white outline-none transition">
+                        </div>
+
+                        <div class="lg:col-span-3">
+                            <label for="item-category" class="block text-xs font-medium text-slate-300 mb-1.5">Categoría *</label>
+                            <select id="item-category" required class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white outline-none transition">
+                                <option value="Objeto Equipado">Objeto Equipado</option>
+                                <option value="Curación/Bayas">Curación / Bayas</option>
+                                <option value="Evolución/Especial">Evolución / Especial</option>
+                                <option value="Entrenamiento/IVs">Entrenamiento / IVs</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="lg:col-span-3">
+                            <label for="item-code" class="block text-xs font-medium text-slate-300 mb-1.5">Código de Entrenador *</label>
+                            <select id="item-code" required class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white outline-none transition"></select>
+                        </div>
+
+                        <div class="sm:col-span-2 lg:col-span-9">
+                            <label for="item-notes" class="block text-xs font-medium text-slate-300 mb-1.5">Notas / Qué se ofrece o busca a cambio (opcional)</label>
+                            <input type="text" id="item-notes" placeholder="Ej: Cambio por Chapa Plateada, Baya Higog o Pokémon competitivos..." class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        </div>
+
+                        <div class="sm:col-span-2 lg:col-span-12 flex justify-end pt-1">
+                            <button type="submit" id="item-submit-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-nexum-500 to-violet-600 hover:from-nexum-400 hover:to-violet-500 text-white font-bold text-sm shadow-lg shadow-nexum-500/25 transition">
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                                <span id="item-submit-label">Publicar Objeto</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Unified Public Items Board -->
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i data-lucide="radio" class="w-4 h-4 text-emerald-400"></i>
+                            Tablón Público de Objetos en Vivo
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <select id="item-filter-type" onchange="renderItems()" class="rounded-xl bg-nova-950/90 border border-slate-700 px-3 py-2 text-xs text-white outline-none">
+                                <option value="Todos">Todos (Busco y Ofrezco)</option>
+                                <option value="Busco">Solo Busco</option>
+                                <option value="Ofrezco">Solo Ofrezco</option>
+                            </select>
+                            <select id="item-filter-status" onchange="renderItems()" class="rounded-xl bg-nova-950/90 border border-slate-700 px-3 py-2 text-xs text-white outline-none">
+                                <option value="Todos">Estado: Todos</option>
+                                <option value="Activo">Activos</option>
+                                <option value="Completado">Completados</option>
+                            </select>
+                            <select id="item-filter-category" onchange="renderItems()" class="rounded-xl bg-nova-950/90 border border-slate-700 px-3 py-2 text-xs text-white outline-none">
+                                <option value="Todas">Categoría: Todas</option>
+                                <option value="Objeto Equipado">Objeto Equipado</option>
+                                <option value="Curación/Bayas">Curación / Bayas</option>
+                                <option value="Evolución/Especial">Evolución / Especial</option>
+                                <option value="Entrenamiento/IVs">Entrenamiento / IVs</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                            <div class="relative">
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="item-search" oninput="renderItems()" placeholder="Buscar objeto o entrenador..." class="rounded-xl bg-nova-950/90 border border-slate-700 focus:border-nexum-400 pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 outline-none w-48 sm:w-56">
+                            </div>
+                            <button onclick="exportItemsCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-nova-800 hover:bg-nexum-600/30 text-nexum-400 border border-nexum-500/30 transition">
+                                <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
+                                CSV
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="item-cards-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+                    <div id="item-empty" class="hidden text-center py-10 text-slate-400 text-sm">
+                        No hay objetos publicados que coincidan con tu filtro. ¡Sé el primero en publicar!
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 2: MTs CONSEGUIDAS -->
+            <section id="section-mts" class="hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <h2 class="text-lg font-bold text-white flex items-center gap-2 mb-4">
+                        <i data-lucide="disc-3" class="w-5 h-5 text-alola-light"></i>
+                        Registrar MT Conseguida
+                    </h2>
+                    <form id="mt-form" onsubmit="handleMtSubmit(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div>
+                            <label for="mt-name" class="block text-xs font-medium text-slate-300 mb-1.5">Número y Nombre de MT *</label>
+                            <input type="text" id="mt-name" list="alola-tms" required placeholder="Ej: MT13 Rayo Hielo" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-alola-gold px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="mt-location" class="block text-xs font-medium text-slate-300 mb-1.5">Ubicación / Ruta *</label>
+                            <input type="text" id="mt-location" required placeholder="Ej: Monte Lanakila / Ruta 14" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-alola-gold px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label for="mt-notes" class="block text-xs font-medium text-slate-300 mb-1.5">Notas (opcional)</label>
+                            <input type="text" id="mt-notes" placeholder="Ej: Recompensa o encontrada" class="w-full rounded-xl bg-nova-950/90 border border-slate-700 focus:border-alola-gold px-3.5 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition">
+                        </div>
+                        <div class="sm:col-span-2 lg:col-span-3 flex justify-end pt-1">
+                            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-alola-gold to-amber-600 hover:from-alola-light hover:to-amber-500 text-nova-950 font-bold text-sm shadow-lg shadow-alola-gold/20 transition">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                Registrar MT
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2">
+                            <i data-lucide="library" class="w-4 h-4 text-alola-light"></i>
+                            Lista de MTs del Sector Nexum
+                        </h3>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <div class="relative">
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="mt-search" oninput="renderMts()" placeholder="Buscar MT, entrenador o ruta..." class="rounded-xl bg-nova-950/90 border border-slate-700 focus:border-alola-gold pl-8 pr-3 py-2 text-xs text-white placeholder-slate-500 outline-none w-52 sm:w-64">
+                            </div>
+                            <button onclick="exportMtsCSV()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-nova-800 hover:bg-alola-gold/20 text-alola-light border border-alola-gold/30 transition">
+                                <i data-lucide="sheet" class="w-3.5 h-3.5"></i>
+                                CSV
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto rounded-xl border border-slate-700/60">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-nova-950/90 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-700/60">
+                                    <th class="py-3 px-4 font-semibold">Fecha</th>
+                                    <th class="py-3 px-4 font-semibold">Entrenador</th>
+                                    <th class="py-3 px-4 font-semibold">MT</th>
+                                    <th class="py-3 px-4 font-semibold">Ubicación / Ruta</th>
+                                    <th class="py-3 px-4 font-semibold">Notas</th>
+                                    <th class="py-3 px-4 font-semibold text-right">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="mts-table-body" class="divide-y divide-slate-800/80"></tbody>
+                        </table>
+                    </div>
+                    <div id="mts-empty" class="hidden text-center py-8 text-slate-400 text-sm">Aún no hay MTs registradas.</div>
+                </div>
+            </section>
+
+            <!-- SECTION 3: SHOWDOWN & SAV (CITRA / AZAHAR) -->
+            <section id="section-showdown" class="hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <!-- SAV Dropzone -->
+                    <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col justify-between">
+                        <div>
+                            <h2 class="text-lg font-bold text-white flex items-center gap-2 mb-1">
+                                <i data-lucide="hard-drive-upload" class="w-5 h-5 text-emerald-400"></i>
+                                Importar desde .SAV / main (Citra / Azahar)
+                            </h2>
+                            <p class="text-xs text-slate-400 mb-4">
+                                Compatible con partidas de Pokémon Sol/Luna y Ultrasol/Ultraluna (Gen 7). Detecta el tamaño binario (~441,856 o 445,440 bytes).
+                            </p>
+                            <div id="sav-dropzone" class="border-2 border-dashed border-emerald-500/40 hover:border-emerald-400 bg-nova-950/60 rounded-2xl p-6 text-center transition cursor-pointer" onclick="document.getElementById('sav-file-input').click()">
+                                <i data-lucide="file-up" class="w-10 h-10 text-emerald-400 mx-auto mb-2"></i>
+                                <p class="text-sm font-semibold text-white">Arrastra tu archivo <span class="text-emerald-300 font-mono">main</span> o <span class="text-emerald-300 font-mono">.sav</span> aquí</p>
+                                <p class="text-xs text-slate-400 mt-1">o haz clic para seleccionar</p>
+                                <input type="file" id="sav-file-input" class="hidden" onchange="handleSavFile(event)">
+                            </div>
+                            <div id="sav-status" class="hidden mt-3 p-3 rounded-xl bg-nova-900/90 border border-emerald-500/30 text-xs text-slate-200 space-y-1"></div>
+                        </div>
+                        <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap gap-2">
+                            <button type="button" onclick="loadSampleTeam()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 transition">
+                                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                                Cargar Equipo de Ejemplo
+                            </button>
+                            <button type="button" onclick="clearTeam()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-950/50 hover:bg-rose-900/60 text-rose-300 border border-rose-500/30 transition">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                Vaciar Equipo
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Paste Showdown / PKHeX Text -->
+                    <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col">
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2 mb-1">
+                            <i data-lucide="clipboard-paste" class="w-5 h-5 text-nexum-400"></i>
+                            Pegar Texto Showdown / PKHeX
+                        </h2>
+                        <p class="text-xs text-slate-400 mb-3">
+                            Si tu archivo <span class="font-mono text-slate-300">main</span> está encriptado, expórtalo desde PKHeX (<em>Tools → Showdown → Export</em>) y pégalo aquí.
+                        </p>
+                        <textarea id="showdown-paste-input" rows="5" placeholder="Incineroar @ Figy Berry&#10;Ability: Intimidate&#10;Nature: Careful&#10;- Fake Out&#10;- Flare Blitz&#10;- Knock Off&#10;- U-turn" class="w-full flex-1 rounded-xl bg-nova-950/80 border border-slate-700/80 focus:border-nexum-400 p-3 text-xs font-mono text-slate-200 placeholder-slate-500 outline-none transition resize-none"></textarea>
+                        <div class="flex justify-end mt-3">
+                            <button type="button" onclick="importFromShowdownText()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-nexum-500 hover:bg-nexum-400 text-nova-950 transition shadow-md">
+                                <i data-lucide="download-cloud" class="w-4 h-4"></i>
+                                Importar al Constructor
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Builder & Live Output -->
+                <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
+                    <div class="xl:col-span-7 glass-panel rounded-2xl p-5 sm:p-6 shadow-xl space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                    <i data-lucide="wrench" class="w-4 h-4 text-alola-light"></i>
+                                    Constructor de Equipo (Máx. 6 Pokémon)
+                                </h3>
+                                <p class="text-[11px] text-emerald-300/90 mt-0.5">
+                                    Stats automáticas: <span class="font-mono font-bold">31 IVs</span> y <span class="font-mono font-bold">1 EV</span> en todas las estadísticas.
+                                </p>
+                            </div>
+                            <button type="button" onclick="addTeamMember()" id="add-pokemon-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-alola-gold hover:bg-alola-light text-nova-950 transition shadow-sm">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                                Añadir Pokémon
+                            </button>
+                        </div>
+
+                        <div class="rounded-xl bg-nova-900/90 border border-nexum-500/25 p-4 flex flex-col sm:flex-row sm:items-center gap-4">
+                            <div class="flex items-center gap-2 shrink-0">
+                                <i data-lucide="sliders" class="w-4 h-4 text-nexum-400"></i>
+                                <label for="global-level-range" class="text-xs font-bold text-white">Nivel Global:</label>
+                            </div>
+                            <input type="range" id="global-level-range" min="1" max="100" value="50" oninput="syncGlobalLevel(this.value)" class="flex-1 accent-cyan-400 cursor-pointer">
+                            <input type="number" id="global-level-input" min="1" max="100" value="50" oninput="syncGlobalLevel(this.value)" class="w-20 rounded-xl bg-nova-950 border border-slate-700 focus:border-nexum-400 px-3 py-1.5 text-center text-sm font-bold text-nexum-400 outline-none">
+                        </div>
+
+                        <div id="team-builder-list" class="space-y-3"></div>
+                    </div>
+
+                    <div class="xl:col-span-5 glass-panel rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="text-base font-bold text-white flex items-center gap-2">
+                                <i data-lucide="code-2" class="w-4 h-4 text-emerald-400"></i>
+                                Salida para Pokémon Showdown
+                            </h3>
+                            <span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono font-bold">
+                                31 IV / 1 EV
+                            </span>
+                        </div>
+                        <textarea id="showdown-output" readonly rows="18" class="w-full flex-1 rounded-xl bg-nova-950 border border-slate-700/80 p-3.5 text-xs font-mono text-emerald-200 leading-relaxed outline-none resize-none"></textarea>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-4">
+                            <button type="button" onclick="copyShowdownOutput()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-nova-950 font-extrabold text-xs shadow-lg shadow-emerald-500/20 transition">
+                                <i data-lucide="copy" class="w-4 h-4"></i>
+                                Copiar para Showdown
+                            </button>
+                            <button type="button" onclick="downloadShowdownTxt()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-nova-800 hover:bg-nexum-600/30 text-nexum-400 border border-nexum-500/30 font-bold text-xs transition">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                Descargar .txt
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION 4: RESUMEN / HISTORIAL -->
+            <section id="section-history" class="hidden space-y-6">
+                <div class="glass-panel rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i data-lucide="database" class="w-5 h-5 text-nexum-400"></i>
+                            Respaldos y Sincronización en la Nube
+                        </h2>
+                        <p class="text-xs text-slate-400 mt-0.5">
+                            Todas las publicaciones y MTs se sincronizan automáticamente en tiempo real para todo el Sector Nexum.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportBoardCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-nexum-500/20 hover:bg-nexum-500/30 text-nexum-400 border border-nexum-500/30 transition">
+                            <i data-lucide="sheet" class="w-4 h-4"></i>
+                            CSV Tablón
+                        </button>
+                        <button onclick="exportItemsCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-violet-500/20 hover:bg-violet-500/30 text-violet-300 border border-violet-500/30 transition">
+                            <i data-lucide="sheet" class="w-4 h-4"></i>
+                            CSV Objetos
+                        </button>
+                        <button onclick="exportMtsCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-alola-gold/20 hover:bg-alola-gold/30 text-alola-light border border-alola-gold/30 transition">
+                            <i data-lucide="sheet" class="w-4 h-4"></i>
+                            CSV MTs
+                        </button>
+                        <button onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 transition">
+                            <i data-lucide="download" class="w-4 h-4"></i>
+                            JSON Completo
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="glass-panel rounded-2xl p-5 shadow-xl">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+                            <i data-lucide="users" class="w-4 h-4 text-nexum-400"></i>
+                            Entrenadores Más Activos
+                        </h3>
+                        <div id="top-members-list" class="space-y-2.5"></div>
+                    </div>
+                    <div class="glass-panel rounded-2xl p-5 shadow-xl">
+                        <h3 class="text-base font-bold text-white flex items-center gap-2 mb-4">
+                            <i data-lucide="activity" class="w-4 h-4 text-alola-light"></i>
+                            Últimos Movimientos en Vivo
+                        </h3>
+                        <div id="activity-feed" class="space-y-2.5"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="relative z-10 mt-auto py-5 border-t border-alola-gold/15 text-center text-xs text-slate-300/80">
+            <p>🌺 S.S. Nova rumbo a Alola • <span class="text-alola-light font-semibold">Sector Nexum</span> • Copa Nébula V8 ☀🌙</p>
+        </footer>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-nova-950/80 backdrop-blur-sm p-4">
+        <div class="glass-panel max-w-md w-full rounded-2xl p-6 shadow-2xl border border-rose-500/30">
+            <div class="flex items-start gap-3">
+                <div class="w-10 h-10 rounded-xl bg-rose-500/20 flex items-center justify-center text-rose-400 shrink-0">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 id="confirm-title" class="text-lg font-bold text-white">Confirmar acción</h3>
+                    <p id="confirm-message" class="text-sm text-slate-300 mt-1">¿Estás seguro de continuar?</p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 mt-6">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-nova-900 border border-slate-700 transition">Cancelar</button>
+                <button id="confirm-accept-btn" class="px-4 py-2 rounded-xl text-sm font-bold text-white bg-rose-600 hover:bg-rose-500 transition shadow-md">Sí, confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+    <!-- Firebase SDK + App Logic -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot,
+            collection
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'sector-nexum-v8';
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : { apiKey: "", authDomain: "", projectId: "" };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const SECTOR_PASS = 'Lanfideidad';
+        const SAMPLE_TEAM = [
+            { name: 'Incineroar', item: 'Figy Berry', ability: 'Intimidate', nature: 'Careful', moves: ['Fake Out', 'Flare Blitz', 'Knock Off', 'U-turn'] },
+            { name: 'Primarina', item: 'Leftovers', ability: 'Liquid Voice', nature: 'Modest', moves: ['Hyper Voice', 'Moonblast', 'Protect', 'Ice Beam'] },
+            { name: 'Lycanroc-Dusk', item: 'Life Orb', ability: 'Tough Claws', nature: 'Jolly', moves: ['Accelerock', 'Stone Edge', 'Drill Run', 'Swords Dance'] }
+        ];
+
+        let currentUser = null;
+        let currentProfile = { name: 'Entrenador', code: 'N-001' };
+        let posts = [];
+        let itemListings = [];
+        let mts = [];
+        let team = [];
+        let globalLevel = 50;
+        let unsubPosts = null;
+        let unsubItems = null;
+        let unsubMts = null;
+        let confirmCallback = null;
+
+        // Populate N-001..N-020 selects
+        const regCodeSelect = document.getElementById('reg-code');
+        const itemCodeSelect = document.getElementById('item-code');
+        for (let i = 1; i <= 20; i++) {
+            const code = 'N-' + String(i).padStart(3, '0');
+            const opt1 = document.createElement('option');
+            opt1.value = code;
+            opt1.textContent = code;
+            regCodeSelect.appendChild(opt1);
+
+            const opt2 = document.createElement('option');
+            opt2.value = code;
+            opt2.textContent = code;
+            itemCodeSelect.appendChild(opt2);
+        }
+
+        // --- AUTH STATE ---
+        onAuthStateChanged(auth, async (user) => {
+            currentUser = user;
+            const authScreen = document.getElementById('auth-screen');
+            const appWrapper = document.getElementById('app-wrapper');
+
+            if (user) {
+                try {
+                    const profSnap = await getDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'profile', 'info'));
+                    if (profSnap.exists()) {
+                        currentProfile = profSnap.data();
+                    } else {
+                        currentProfile = { name: user.email ? user.email.split('@')[0] : 'Entrenador', code: 'N-001' };
+                    }
+                } catch (err) {
+                    console.error('Error loading profile:', err);
+                }
+
+                // Load saved Showdown team for this user
+                try {
+                    const teamSnap = await getDoc(doc(db, 'artifacts', appId, 'users', user.uid, 'showdown', 'team'));
+                    if (teamSnap.exists()) {
+                        const data = teamSnap.data();
+                        team = Array.isArray(data.team) ? data.team : [];
+                        globalLevel = data.globalLevel || 50;
+                        document.getElementById('global-level-range').value = globalLevel;
+                        document.getElementById('global-level-input').value = globalLevel;
+                    }
+                } catch (err) {
+                    console.error('Error loading team:', err);
+                }
+
+                document.getElementById('header-user-code').textContent = currentProfile.code || 'N-000';
+                document.getElementById('header-user-name').textContent = currentProfile.name || 'Entrenador';
+                if (itemCodeSelect && currentProfile.code) itemCodeSelect.value = currentProfile.code;
+
+                authScreen.classList.add('hidden');
+                appWrapper.classList.remove('hidden');
+                appWrapper.classList.add('flex');
+
+                startListeners();
+                renderTeamBuilder();
+                lucide.createIcons();
+            } else {
+                stopListeners();
+                posts = [];
+                itemListings = [];
+                mts = [];
+                team = [];
+                authScreen.classList.remove('hidden');
+                appWrapper.classList.add('hidden');
+                appWrapper.classList.remove('flex');
+                lucide.createIcons();
+            }
+        });
+
+        function startListeners() {
+            stopListeners();
+            if (!currentUser) return;
+
+            const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'nexum_board');
+            unsubPosts = onSnapshot(postsRef, (snap) => {
+                posts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAll();
+            }, (err) => {
+                console.error('Board listener error:', err);
+                showToast('Error sincronizando tablón en vivo.', 'error');
+            });
+
+            const itemsRef = collection(db, 'artifacts', appId, 'public', 'data', 'item_listings');
+            unsubItems = onSnapshot(itemsRef, (snap) => {
+                itemListings = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAll();
+            }, (err) => {
+                console.error('Items listener error:', err);
+                showToast('Error sincronizando objetos en vivo.', 'error');
+            });
+
+            const mtsRef = collection(db, 'artifacts', appId, 'public', 'data', 'nexum_mts');
+            unsubMts = onSnapshot(mtsRef, (snap) => {
+                mts = snap.docs.map(d => ({ id: d.id, ...d.data() }))
+                    .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                renderAll();
+            }, (err) => {
+                console.error('MTs listener error:', err);
+                showToast('Error sincronizando MTs en vivo.', 'error');
+            });
+        }
+
+        function stopListeners() {
+            if (unsubPosts) { unsubPosts(); unsubPosts = null; }
+            if (unsubItems) { unsubItems(); unsubItems = null; }
+            if (unsubMts) { unsubMts(); unsubMts = null; }
+        }
+
+        // --- AUTH UI ACTIONS ---
+        window.setAuthMode = function (mode) {
+            const loginForm = document.getElementById('login-form');
+            const regForm = document.getElementById('register-form');
+            const btnLogin = document.getElementById('btn-auth-mode-login');
+            const btnReg = document.getElementById('btn-auth-mode-register');
+            document.getElementById('login-error').classList.add('hidden');
+            document.getElementById('reg-error').classList.add('hidden');
+
+            if (mode === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                btnLogin.className = 'py-2 rounded-lg text-xs font-bold transition bg-nexum-500 text-nova-950 shadow';
+                btnReg.className = 'py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                btnReg.className = 'py-2 rounded-lg text-xs font-bold transition bg-emerald-500 text-nova-950 shadow';
+                btnLogin.className = 'py-2 rounded-lg text-xs font-bold transition text-slate-300 hover:text-white';
+            }
+        };
+
+        window.handleFirebaseLogin = async function (e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errEl = document.getElementById('login-error');
+            errEl.classList.add('hidden');
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                showToast('¡Bienvenido de vuelta al Sector Nexum!', 'success');
+            } catch (err) {
+                errEl.textContent = 'Correo o contraseña incorrectos.';
+                errEl.classList.remove('hidden');
+            }
+        };
+
+        window.handleFirebaseRegister = async function (e) {
+            e.preventDefault();
+            const name = document.getElementById('reg-name').value.trim();
+            const code = document.getElementById('reg-code').value;
+            const email = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const sectorKey = document.getElementById('reg-sector-key').value;
+            const errEl = document.getElementById('reg-error');
+            errEl.classList.add('hidden');
+
+            if (sectorKey !== SECTOR_PASS) {
+                errEl.textContent = 'Clave de verificación del sector incorrecta.';
+                errEl.classList.remove('hidden');
+                return;
+            }
+
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await setDoc(doc(db, 'artifacts', appId, 'users', cred.user.uid, 'profile', 'info'), {
+                    name,
+                    code,
+                    email,
+                    createdAt: Date.now()
+                });
+                showToast(`Cuenta creada. ¡Bienvenido ${code} (${name})!`, 'success');
+            } catch (err) {
+                errEl.textContent = err.code === 'auth/email-already-in-use'
+                    ? 'Este correo ya está registrado. Inicia sesión.'
+                    : 'No se pudo crear la cuenta. Verifica tus datos.';
+                errEl.classList.remove('hidden');
+            }
+        };
+
+        window.handleLogout = async function () {
+            await signOut(auth);
+            showToast('Sesión cerrada correctamente.', 'info');
+        };
+
+        // --- TABS ---
+        window.switchTab = function (tab) {
+            ['board', 'items', 'mts', 'showdown', 'history'].forEach(s => {
+                const sec = document.getElementById(`section-${s}`);
+                const btn = document.getElementById(`tab-${s}`);
+                if (s === tab) {
+                    sec.classList.remove('hidden');
+                    btn.className = 'tab-btn flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-nexum-500 text-nova-950 shadow-md shadow-nexum-500/25';
+                } else {
+                    sec.classList.add('hidden');
+                    btn.className = 'tab-btn flex-1 min-w-[140px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-nova-800';
+                }
+            });
+            if (tab === 'items') renderItems();
+            if (tab === 'history') renderHistory();
+            if (tab === 'showdown') renderTeamBuilder();
+            lucide.createIcons();
+        };
+
+        function renderAll() {
+            updateStats();
+            renderBoard();
+            renderItems();
+            renderMts();
+            renderHistory();
+        }
+
+        function updateStats() {
+            const wantedActive = posts.filter(p => p.type === 'Busco' && p.status === 'Activo').length;
+            const offeredActive = posts.filter(p => p.type === 'Ofrezco' && p.status === 'Activo').length;
+            const itemsActive = itemListings.filter(i => i.status === 'Activo').length;
+            document.getElementById('stat-wanted').textContent = wantedActive;
+            document.getElementById('stat-offered').textContent = offeredActive;
+            document.getElementById('stat-items').textContent = itemsActive;
+            document.getElementById('stat-mts').textContent = mts.length;
+
+            const members = new Set();
+            posts.forEach(p => { if (p.code) members.add(`${p.code} (${p.trainerName})`); });
+            itemListings.forEach(i => { if (i.code) members.add(`${i.code} (${i.trainerName})`); });
+            mts.forEach(m => { if (m.trainer) members.add(m.trainer); });
+            document.getElementById('stat-members').textContent = members.size;
+        }
+
+        // --- TABLÓN GENERAL (BUSCO / OFREZCO) ---
+        window.handlePostSubmit = async function (e) {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const editId = document.getElementById('post-edit-id').value;
+            const type = document.getElementById('post-type').value;
+            const pokemon = document.getElementById('post-pokemon').value.trim();
+            const notes = document.getElementById('post-notes').value.trim();
+
+            try {
+                if (editId) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'nexum_board', editId), {
+                        type, pokemon, notes
+                    });
+                    cancelEditPost();
+                    showToast('Publicación actualizada.', 'success');
+                } else {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'nexum_board'), {
+                        type,
+                        pokemon,
+                        notes,
+                        status: 'Activo',
+                        trainerName: currentProfile.name,
+                        code: currentProfile.code,
+                        uid: currentUser.uid,
+                        date: formatNow(),
+                        createdAt: Date.now()
+                    });
+                    document.getElementById('post-form').reset();
+                    showToast('Publicado en el tablón del Sector Nexum.', 'success');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Error al guardar la publicación.', 'error');
+            }
+        };
+
+        window.editPost = function (id) {
+            const p = posts.find(x => x.id === id);
+            if (!p || p.uid !== currentUser?.uid) return;
+            document.getElementById('post-edit-id').value = p.id;
+            document.getElementById('post-type').value = p.type;
+            document.getElementById('post-pokemon').value = p.pokemon;
+            document.getElementById('post-notes').value = p.notes || '';
+            document.getElementById('post-form-title').textContent = 'Editar Publicación';
+            document.getElementById('post-submit-label').textContent = 'Guardar Cambios';
+            document.getElementById('post-cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('post-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        window.cancelEditPost = function () {
+            document.getElementById('post-edit-id').value = '';
+            document.getElementById('post-form').reset();
+            document.getElementById('post-form-title').textContent = 'Publicar en el Tablón (Busco / Ofrezco)';
+            document.getElementById('post-submit-label').textContent = 'Publicar en el Tablón';
+            document.getElementById('post-cancel-edit-btn').classList.add('hidden');
+        };
+
+        window.togglePostStatus = async function (id, currentStatus) {
+            if (!currentUser) return;
+            const nextStatus = currentStatus === 'Completado' ? 'Activo' : 'Completado';
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'nexum_board', id), { status: nextStatus });
+                showToast(`Estado cambiado a ${nextStatus}.`, 'info');
+            } catch (err) {
+                showToast('No se pudo cambiar el estado.', 'error');
+            }
+        };
+
+        window.deletePost = function (id) {
+            openConfirmModal('Eliminar publicación', '¿Deseas eliminar esta entrada del tablón público?', async () => {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'nexum_board', id));
+                    showToast('Publicación eliminada.', 'info');
+                } catch {
+                    showToast('Error al eliminar.', 'error');
+                }
+            });
+        };
+
+        window.renderBoard = function () {
+            const typeFilter = document.getElementById('board-filter-type').value;
+            const statusFilter = document.getElementById('board-filter-status').value;
+            const q = (document.getElementById('board-search').value || '').toLowerCase();
+            const grid = document.getElementById('board-cards-grid');
+            const empty = document.getElementById('board-empty');
+
+            const filtered = posts.filter(p => {
+                const matchType = typeFilter === 'Todos' || p.type === typeFilter;
+                const matchStatus = statusFilter === 'Todos' || p.status === statusFilter;
+                const text = `${p.type} ${p.pokemon} ${p.notes || ''} ${p.trainerName} ${p.code}`.toLowerCase();
+                return matchType && matchStatus && text.includes(q);
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => {
+                const isBusco = p.type === 'Busco';
+                const isOwner = currentUser && p.uid === currentUser.uid;
+                const isDone = p.status === 'Completado';
+                const borderColor = isBusco ? 'border-amber-500/35 hover:border-amber-400/60' : 'border-emerald-500/35 hover:border-emerald-400/60';
+                const badgeClass = isBusco ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+
+                return `
+                <article class="rounded-2xl bg-nova-950/80 border ${borderColor} p-4 flex flex-col justify-between gap-3 transition shadow-md ${isDone ? 'opacity-65' : ''}">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">
+                                <i data-lucide="${isBusco ? 'search' : 'gift'}" class="w-3 h-3"></i>
+                                ${escapeHtml(p.type)}
+                            </span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${isDone ? 'bg-slate-600/20 text-slate-300 border-slate-500/30' : 'bg-nexum-500/15 text-nexum-400 border-nexum-500/30'}">
+                                ${escapeHtml(p.status)}
+                            </span>
+                        </div>
+                        <div>
+                            <h4 class="text-base font-extrabold text-white leading-snug ${isDone ? 'line-through' : ''}">${escapeHtml(p.pokemon)}</h4>
+                            ${p.notes ? `<p class="text-xs text-slate-300 mt-1">${escapeHtml(p.notes)}</p>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+                        <div class="text-xs">
+                            <span class="font-mono font-bold text-alola-light">${escapeHtml(p.code || 'N-000')}</span>
+                            <span class="text-slate-300 font-semibold"> ${escapeHtml(p.trainerName || '')}</span>
+                            <p class="text-[10px] font-mono text-slate-500">${escapeHtml(p.date || '')}</p>
+                        </div>
+                        ${isOwner ? `
+                        <div class="flex items-center gap-1">
+                            <button onclick="togglePostStatus('${p.id}', '${p.status}')" class="p-1.5 rounded-lg text-xs border transition ${isDone ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}" title="${isDone ? 'Reabrir' : 'Marcar completado'}">
+                                <i data-lucide="${isDone ? 'rotate-ccw' : 'check'}" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="editPost('${p.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-nexum-400 hover:bg-nexum-500/15 transition" title="Editar">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="deletePost('${p.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 transition" title="Eliminar">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+        };
+
+        window.exportBoardCSV = function () {
+            const headers = ['Tipo (Busco/Ofrezco)', 'Entrenador', 'Código', 'Pokémon / Descripción', 'Notas', 'Estado', 'Fecha'];
+            const rows = posts.map(p => [p.type, p.trainerName, p.code, p.pokemon, p.notes || '', p.status, p.date || '']);
+            const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            downloadFile(csv, `nexum_tablon_${todayStr()}.csv`, 'text/csv;charset=utf-8;');
+            showToast('CSV del tablón exportado.', 'success');
+        };
+
+        // --- TABLÓN DE OBJETOS (BUSCO / OFREZCO) ---
+        window.handleItemSubmit = async function (e) {
+            e.preventDefault();
+            if (!currentUser) return;
+
+            const editId = document.getElementById('item-edit-id').value;
+            const type = document.getElementById('item-type').value;
+            const name = document.getElementById('item-name').value.trim();
+            const quantity = Math.max(1, parseInt(document.getElementById('item-quantity').value, 10) || 1);
+            const category = document.getElementById('item-category').value;
+            const code = document.getElementById('item-code').value || currentProfile.code;
+            const notes = document.getElementById('item-notes').value.trim();
+
+            try {
+                if (editId) {
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'item_listings', editId), {
+                        type, name, quantity, category, code, notes
+                    });
+                    cancelEditItem();
+                    showToast('Publicación de objeto actualizada.', 'success');
+                } else {
+                    await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'item_listings'), {
+                        type,
+                        name,
+                        quantity,
+                        category,
+                        notes,
+                        status: 'Activo',
+                        trainerName: currentProfile.name,
+                        code,
+                        uid: currentUser.uid,
+                        date: formatNow(),
+                        createdAt: Date.now()
+                    });
+                    document.getElementById('item-form').reset();
+                    document.getElementById('item-quantity').value = 1;
+                    if (currentProfile.code) document.getElementById('item-code').value = currentProfile.code;
+                    showToast('Objeto publicado en el tablón del Sector Nexum.', 'success');
+                }
+            } catch (err) {
+                console.error(err);
+                showToast('Error al guardar el objeto.', 'error');
+            }
+        };
+
+        window.editItem = function (id) {
+            const it = itemListings.find(x => x.id === id);
+            if (!it || it.uid !== currentUser?.uid) return;
+            document.getElementById('item-edit-id').value = it.id;
+            document.getElementById('item-type').value = it.type;
+            document.getElementById('item-name').value = it.name;
+            document.getElementById('item-quantity').value = it.quantity || 1;
+            document.getElementById('item-category').value = it.category || 'Otro';
+            document.getElementById('item-code').value = it.code || currentProfile.code;
+            document.getElementById('item-notes').value = it.notes || '';
+            document.getElementById('item-form-title').textContent = 'Editar Publicación de Objeto';
+            document.getElementById('item-submit-label').textContent = 'Guardar Cambios';
+            document.getElementById('item-cancel-edit-btn').classList.remove('hidden');
+            document.getElementById('item-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+
+        window.cancelEditItem = function () {
+            document.getElementById('item-edit-id').value = '';
+            document.getElementById('item-form').reset();
+            document.getElementById('item-quantity').value = 1;
+            if (currentProfile.code) document.getElementById('item-code').value = currentProfile.code;
+            document.getElementById('item-form-title').textContent = 'Publicar Objeto (Busco / Ofrezco)';
+            document.getElementById('item-submit-label').textContent = 'Publicar Objeto';
+            document.getElementById('item-cancel-edit-btn').classList.add('hidden');
+        };
+
+        window.toggleItemStatus = async function (id, currentStatus) {
+            if (!currentUser) return;
+            const nextStatus = currentStatus === 'Completado' ? 'Activo' : 'Completado';
+            try {
+                await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'item_listings', id), { status: nextStatus });
+                showToast(`Estado del objeto cambiado a ${nextStatus}.`, 'info');
+            } catch (err) {
+                showToast('No se pudo cambiar el estado.', 'error');
+            }
+        };
+
+        window.deleteItem = function (id) {
+            openConfirmModal('Eliminar objeto', '¿Deseas eliminar esta publicación de objeto del tablón público?', async () => {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'item_listings', id));
+                    showToast('Publicación de objeto eliminada.', 'info');
+                } catch {
+                    showToast('Error al eliminar objeto.', 'error');
+                }
+            });
+        };
+
+        window.renderItems = function () {
+            const typeFilter = document.getElementById('item-filter-type').value;
+            const statusFilter = document.getElementById('item-filter-status').value;
+            const catFilter = document.getElementById('item-filter-category').value;
+            const q = (document.getElementById('item-search').value || '').toLowerCase();
+            const grid = document.getElementById('item-cards-grid');
+            const empty = document.getElementById('item-empty');
+
+            const filtered = itemListings.filter(it => {
+                const matchType = typeFilter === 'Todos' || it.type === typeFilter;
+                const matchStatus = statusFilter === 'Todos' || it.status === statusFilter;
+                const matchCat = catFilter === 'Todas' || it.category === catFilter;
+                const text = `${it.type} ${it.name} ${it.category || ''} ${it.notes || ''} ${it.trainerName} ${it.code}`.toLowerCase();
+                return matchType && matchStatus && matchCat && text.includes(q);
+            });
+
+            if (!filtered.length) {
+                grid.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(it => {
+                const isBusco = it.type === 'Busco';
+                const isOwner = currentUser && it.uid === currentUser.uid;
+                const isDone = it.status === 'Completado';
+                const borderColor = isBusco ? 'border-amber-500/35 hover:border-amber-400/60' : 'border-emerald-500/35 hover:border-emerald-400/60';
+                const badgeClass = isBusco ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+
+                return `
+                <article class="rounded-2xl bg-nova-950/80 border ${borderColor} p-4 flex flex-col justify-between gap-3 transition shadow-md ${isDone ? 'opacity-65' : ''}">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeClass}">
+                                <i data-lucide="${isBusco ? 'search' : 'gift'}" class="w-3 h-3"></i>
+                                ${escapeHtml(it.type)}
+                            </span>
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-nova-800/90 text-slate-300 border border-slate-600/40">
+                                    ${escapeHtml(it.category || 'Otro')}
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border ${isDone ? 'bg-slate-600/20 text-slate-300 border-slate-500/30' : 'bg-nexum-500/15 text-nexum-400 border-nexum-500/30'}">
+                                    ${escapeHtml(it.status)}
+                                </span>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-2">
+                                <h4 class="text-base font-extrabold text-white leading-snug ${isDone ? 'line-through' : ''}">${escapeHtml(it.name)}</h4>
+                                <span class="px-2 py-0.5 rounded-lg bg-nexum-500/15 text-nexum-400 border border-nexum-500/30 text-xs font-mono font-bold shrink-0">x${Number(it.quantity) || 1}</span>
+                            </div>
+                            ${it.notes ? `<p class="text-xs text-slate-300 mt-1">${escapeHtml(it.notes)}</p>` : ''}
+                        </div>
+                    </div>
+
+                    <div class="pt-2.5 border-t border-white/10 flex items-center justify-between gap-2">
+                        <div class="text-xs">
+                            <span class="font-mono font-bold text-alola-light">${escapeHtml(it.code || 'N-000')}</span>
+                            <span class="text-slate-300 font-semibold"> ${escapeHtml(it.trainerName || '')}</span>
+                            <p class="text-[10px] font-mono text-slate-500">${escapeHtml(it.date || '')}</p>
+                        </div>
+                        ${isOwner ? `
+                        <div class="flex items-center gap-1">
+                            <button onclick="toggleItemStatus('${it.id}', '${it.status}')" class="p-1.5 rounded-lg text-xs border transition ${isDone ? 'bg-amber-500/15 text-amber-300 border-amber-500/30' : 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'}" title="${isDone ? 'Reabrir' : 'Marcar completado'}">
+                                <i data-lucide="${isDone ? 'rotate-ccw' : 'check'}" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="editItem('${it.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-nexum-400 hover:bg-nexum-500/15 transition" title="Editar">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="deleteItem('${it.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 transition" title="Eliminar">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                        ` : ''}
+                    </div>
+                </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+        };
+
+        window.exportItemsCSV = function () {
+            const headers = ['Tipo (Busco/Ofrezco)', 'Entrenador', 'Código', 'Objeto', 'Cantidad', 'Categoría', 'Notas', 'Estado', 'Fecha'];
+            const rows = itemListings.map(it => [it.type, it.trainerName, it.code, it.name, it.quantity || 1, it.category || '', it.notes || '', it.status, it.date || '']);
+            const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            downloadFile(csv, `nexum_objetos_${todayStr()}.csv`, 'text/csv;charset=utf-8;');
+            showToast('CSV de objetos exportado.', 'success');
+        };
+
+        // --- MTs CONSEGUIDAS ---
+        window.handleMtSubmit = async function (e) {
+            e.preventDefault();
+            if (!currentUser) return;
+            try {
+                await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'nexum_mts'), {
+                    date: todayStr(),
+                    trainer: `${currentProfile.code} (${currentProfile.name})`,
+                    uid: currentUser.uid,
+                    name: document.getElementById('mt-name').value.trim(),
+                    location: document.getElementById('mt-location').value.trim(),
+                    notes: document.getElementById('mt-notes').value.trim(),
+                    createdAt: Date.now()
+                });
+                document.getElementById('mt-form').reset();
+                showToast('MT registrada en la nube.', 'success');
+            } catch {
+                showToast('Error al registrar la MT.', 'error');
+            }
+        };
+
+        window.deleteMt = function (id) {
+            openConfirmModal('Eliminar MT', '¿Deseas eliminar esta MT del registro?', async () => {
+                try {
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'nexum_mts', id));
+                    showToast('MT eliminada.', 'info');
+                } catch {
+                    showToast('Error al eliminar MT.', 'error');
+                }
+            });
+        };
+
+        window.renderMts = function () {
+            const q = (document.getElementById('mt-search').value || '').toLowerCase();
+            const tbody = document.getElementById('mts-table-body');
+            const empty = document.getElementById('mts-empty');
+            const filtered = mts.filter(m => `${m.trainer} ${m.name} ${m.location} ${m.notes || ''}`.toLowerCase().includes(q));
+
+            if (!filtered.length) {
+                tbody.innerHTML = '';
+                empty.classList.remove('hidden');
+                return;
+            }
+            empty.classList.add('hidden');
+            tbody.innerHTML = filtered.map(m => {
+                const isOwner = currentUser && m.uid === currentUser.uid;
+                return `
+                <tr class="hover:bg-nova-800/50 transition">
+                    <td class="py-3 px-4 whitespace-nowrap text-xs font-mono text-slate-400">${escapeHtml(m.date)}</td>
+                    <td class="py-3 px-4 font-medium text-nexum-400">${escapeHtml(m.trainer)}</td>
+                    <td class="py-3 px-4 font-semibold text-alola-light">${escapeHtml(m.name)}</td>
+                    <td class="py-3 px-4 text-slate-200">${escapeHtml(m.location)}</td>
+                    <td class="py-3 px-4 text-slate-400">${escapeHtml(m.notes || '—')}</td>
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                        ${isOwner ? `
+                        <button onclick="deleteMt('${m.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/15 transition" title="Eliminar">
+                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                        </button>` : '<span class="text-xs text-slate-600">—</span>'}
+                    </td>
+                </tr>`;
+            }).join('');
+            lucide.createIcons();
+        };
+
+        window.exportMtsCSV = function () {
+            const headers = ['Fecha', 'Entrenador', 'MT', 'Ubicación', 'Notas'];
+            const rows = mts.map(m => [m.date, m.trainer, m.name, m.location, m.notes || '']);
+            const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            downloadFile(csv, `nexum_mts_${todayStr()}.csv`, 'text/csv;charset=utf-8;');
+            showToast('CSV de MTs exportado.', 'success');
+        };
+
+        // --- SHOWDOWN EXPORTER & SAV IMPORTER ---
+        async function saveTeamToCloud() {
+            if (!currentUser) return;
+            try {
+                await setDoc(doc(db, 'artifacts', appId, 'users', currentUser.uid, 'showdown', 'team'), {
+                    team,
+                    globalLevel,
+                    updatedAt: Date.now()
+                });
+            } catch (err) {
+                console.error('Error saving team:', err);
+            }
+        }
+
+        const dz = document.getElementById('sav-dropzone');
+        if (dz) {
+            dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-emerald-400', 'bg-emerald-500/10'); });
+            dz.addEventListener('dragleave', () => { dz.classList.remove('border-emerald-400', 'bg-emerald-500/10'); });
+            dz.addEventListener('drop', e => {
+                e.preventDefault();
+                dz.classList.remove('border-emerald-400', 'bg-emerald-500/10');
+                if (e.dataTransfer.files.length) processSavFile(e.dataTransfer.files[0]);
+            });
+        }
+
+        window.handleSavFile = function (e) {
+            const file = e.target.files[0];
+            if (file) processSavFile(file);
+            e.target.value = '';
+        };
+
+        function processSavFile(file) {
+            const status = document.getElementById('sav-status');
+            status.classList.remove('hidden');
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const size = e.target.result.byteLength;
+                const isSM = size === 441856;
+                const isUSUM = size === 445440;
+                if (isUSUM || isSM) {
+                    const gameLabel = isUSUM ? 'Pokémon Ultrasol / Ultraluna (USUM)' : 'Pokémon Sol / Luna (SM)';
+                    status.innerHTML = `<p class="font-bold text-emerald-300">Archivo Gen 7 detectado: ${gameLabel}</p><p class="text-slate-300">Tamaño: ${size.toLocaleString()} bytes. Ábrelo en PKHeX (<em>Tools → Showdown → Export</em>) y pégalo a la derecha para cargarlo.</p>`;
+                    showToast(`${gameLabel} detectado.`, 'success');
+                } else {
+                    status.innerHTML = `<p class="font-bold text-alola-light">Archivo leído: ${escapeHtml(file.name)} (${size.toLocaleString()} bytes)</p><p class="text-slate-300">Pega el texto de Showdown/PKHeX a la derecha o carga el equipo de ejemplo.</p>`;
+                }
+            };
+            reader.readAsArrayBuffer(file);
+        }
+
+        window.loadSampleTeam = function () {
+            team = JSON.parse(JSON.stringify(SAMPLE_TEAM));
+            saveTeamToCloud();
+            renderTeamBuilder();
+            showToast('Equipo de ejemplo cargado (31 IVs / 1 EV).', 'success');
+        };
+
+        window.clearTeam = function () {
+            team = [];
+            saveTeamToCloud();
+            renderTeamBuilder();
+            showToast('Equipo vaciado.', 'info');
+        };
+
+        window.addTeamMember = function () {
+            if (team.length >= 6) return showToast('Máximo 6 Pokémon.', 'error');
+            team.push({ name: 'Pikachu', item: '', ability: '', nature: 'Hardy', moves: ['', '', '', ''] });
+            saveTeamToCloud();
+            renderTeamBuilder();
+        };
+
+        window.removeTeamMember = function (idx) {
+            team.splice(idx, 1);
+            saveTeamToCloud();
+            renderTeamBuilder();
+        };
+
+        window.updateTeamField = function (idx, field, value) {
+            if (!team[idx]) return;
+            team[idx][field] = value;
+            saveTeamToCloud();
+            updateShowdownOutput();
+        };
+
+        window.updateTeamMove = function (idx, moveIdx, value) {
+            if (!team[idx]) return;
+            team[idx].moves[moveIdx] = value;
+            saveTeamToCloud();
+            updateShowdownOutput();
+        };
+
+        window.syncGlobalLevel = function (val) {
+            globalLevel = Math.max(1, Math.min(100, parseInt(val, 10) || 50));
+            document.getElementById('global-level-range').value = globalLevel;
+            document.getElementById('global-level-input').value = globalLevel;
+            saveTeamToCloud();
+            updateShowdownOutput();
+        };
+
+        window.importFromShowdownText = function () {
+            const raw = document.getElementById('showdown-paste-input').value.trim();
+            if (!raw) return showToast('Pega primero un equipo en formato Showdown.', 'error');
+            const blocks = raw.split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+            const parsed = [];
+            for (const block of blocks.slice(0, 6)) {
+                const lines = block.split('\n').map(l => l.trim()).filter(Boolean);
+                if (!lines.length) continue;
+                const [namePart, itemPart] = lines[0].split('@').map(s => s.trim());
+                const poke = {
+                    name: namePart.replace(/\s*\(M\)|\s*\(F\)/gi, '').trim(),
+                    item: itemPart || '',
+                    ability: '',
+                    nature: 'Hardy',
+                    moves: ['', '', '', '']
+                };
+                let mIdx = 0;
+                for (let i = 1; i < lines.length; i++) {
+                    const line = lines[i];
+                    if (line.toLowerCase().startsWith('ability:')) poke.ability = line.split(':').slice(1).join(':').trim();
+                    else if (line.toLowerCase().endsWith('nature')) poke.nature = line.replace(/nature/i, '').trim();
+                    else if (line.startsWith('-') && mIdx < 4) poke.moves[mIdx++] = line.slice(1).trim();
+                }
+                parsed.push(poke);
+            }
+            team = parsed;
+            saveTeamToCloud();
+            renderTeamBuilder();
+            showToast(`Se importaron ${parsed.length} Pokémon.`, 'success');
+        };
+
+        function renderTeamBuilder() {
+            const container = document.getElementById('team-builder-list');
+            const addBtn = document.getElementById('add-pokemon-btn');
+            if (addBtn) addBtn.disabled = team.length >= 6;
+
+            if (!team.length) {
+                container.innerHTML = `<div class="text-center py-8 rounded-xl bg-nova-950/60 border border-dashed border-slate-700 text-slate-400 text-sm">Tu equipo está vacío. Usa <strong>Añadir Pokémon</strong>, <strong>Cargar Equipo de Ejemplo</strong> o pega texto de PKHeX/Showdown.</div>`;
+                updateShowdownOutput();
+                return;
+            }
+            container.innerHTML = team.map((p, i) => `
+                <div class="rounded-xl bg-nova-950/80 border border-slate-700/80 p-4 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold text-nexum-400 uppercase tracking-wider">Slot #${i + 1}</span>
+                        <button type="button" onclick="removeTeamMember(${i})" class="text-slate-400 hover:text-rose-400 transition"><i data-lucide="x" class="w-4 h-4"></i></button>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+                        <input type="text" value="${escapeHtml(p.name)}" oninput="updateTeamField(${i}, 'name', this.value)" placeholder="Nombre Pokémon" class="rounded-lg bg-nova-900 border border-slate-700 focus:border-nexum-400 px-2.5 py-1.5 text-xs text-white outline-none">
+                        <input type="text" value="${escapeHtml(p.item)}" oninput="updateTeamField(${i}, 'item', this.value)" placeholder="Objeto" class="rounded-lg bg-nova-900 border border-slate-700 focus:border-nexum-400 px-2.5 py-1.5 text-xs text-white outline-none">
+                        <input type="text" value="${escapeHtml(p.ability)}" oninput="updateTeamField(${i}, 'ability', this.value)" placeholder="Habilidad" class="rounded-lg bg-nova-900 border border-slate-700 focus:border-nexum-400 px-2.5 py-1.5 text-xs text-white outline-none">
+                        <input type="text" value="${escapeHtml(p.nature)}" oninput="updateTeamField(${i}, 'nature', this.value)" placeholder="Naturaleza" class="rounded-lg bg-nova-900 border border-slate-700 focus:border-nexum-400 px-2.5 py-1.5 text-xs text-white outline-none">
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        ${[0,1,2,3].map(m => `<input type="text" value="${escapeHtml((p.moves && p.moves[m]) || '')}" oninput="updateTeamMove(${i}, ${m}, this.value)" placeholder="Mov. ${m + 1}" class="rounded-lg bg-nova-900/80 border border-slate-700/70 focus:border-emerald-400 px-2.5 py-1.5 text-xs text-slate-200 outline-none">`).join('')}
+                    </div>
+                </div>`).join('');
+            updateShowdownOutput();
+            lucide.createIcons();
+        }
+
+        function updateShowdownOutput() {
+            const out = document.getElementById('showdown-output');
+            out.value = team.map(p => {
+                const lines = [p.item ? `${p.name} @ ${p.item}` : p.name];
+                if (p.ability) lines.push(`Ability: ${p.ability}`);
+                lines.push(`Level: ${globalLevel}`);
+                lines.push('EVs: 1 HP / 1 Atk / 1 Def / 1 SpA / 1 SpD / 1 Spe');
+                if (p.nature) lines.push(`${p.nature} Nature`);
+                lines.push('IVs: 31 HP / 31 Atk / 31 Def / 31 SpA / 31 SpD / 31 Spe');
+                (p.moves || []).forEach(mv => { if (mv && mv.trim()) lines.push(`- ${mv.trim()}`); });
+                return lines.join('\n');
+            }).join('\n\n');
+        }
+
+        window.copyShowdownOutput = function () {
+            const out = document.getElementById('showdown-output');
+            if (!out.value) return showToast('No hay equipo para copiar.', 'error');
+            out.select();
+            document.execCommand('copy');
+            showToast('¡Equipo copiado para Pokémon Showdown!', 'success');
+        };
+
+        window.downloadShowdownTxt = function () {
+            const out = document.getElementById('showdown-output');
+            if (!out.value) return showToast('No hay equipo para descargar.', 'error');
+            downloadFile(out.value, `equipo_nexum_lv${globalLevel}.txt`, 'text/plain;charset=utf-8;');
+            showToast('Archivo .txt descargado.', 'success');
+        };
+
+        // --- RESUMEN / HISTORIAL ---
+        function renderHistory() {
+            const counts = {};
+            posts.forEach(p => {
+                const k = `${p.code || 'N-000'} (${p.trainerName || ''})`;
+                counts[k] = (counts[k] || 0) + 1;
+            });
+            itemListings.forEach(it => {
+                const k = `${it.code || 'N-000'} (${it.trainerName || ''})`;
+                counts[k] = (counts[k] || 0) + 1;
+            });
+            mts.forEach(m => {
+                counts[m.trainer] = (counts[m.trainer] || 0) + 1;
+            });
+            const top = Object.entries(counts).sort((a, b) => b[1] - a[1]).slice(0, 6);
+            document.getElementById('top-members-list').innerHTML = top.length
+                ? top.map(([name, c]) => `<div class="flex items-center justify-between px-3 py-2 rounded-xl bg-nova-900/70 border border-slate-800"><span class="text-sm text-nexum-400 font-medium">${escapeHtml(name)}</span><span class="px-2 py-0.5 rounded-lg bg-nexum-500/15 text-nexum-400 text-xs font-bold">${c} reg.</span></div>`).join('')
+                : '<p class="text-xs text-slate-500">Sin actividad aún.</p>';
+
+            const feed = [
+                ...posts.map(p => ({
+                    createdAt: p.createdAt || 0,
+                    date: p.date || '',
+                    html: `<span class="text-nexum-400 font-semibold">${escapeHtml(p.code)} ${escapeHtml(p.trainerName)}</span> <span class="${p.type === 'Busco' ? 'text-amber-300' : 'text-emerald-300'} font-bold">${escapeHtml(p.type)}</span>: ${escapeHtml(p.pokemon)}`
+                })),
+                ...itemListings.map(it => ({
+                    createdAt: it.createdAt || 0,
+                    date: it.date || '',
+                    html: `<span class="text-nexum-400 font-semibold">${escapeHtml(it.code)} ${escapeHtml(it.trainerName)}</span> <span class="${it.type === 'Busco' ? 'text-amber-300' : 'text-emerald-300'} font-bold">${escapeHtml(it.type)} objeto</span>: ${escapeHtml(it.name)} (x${Number(it.quantity) || 1})`
+                })),
+                ...mts.map(m => ({
+                    createdAt: m.createdAt || 0,
+                    date: m.date || '',
+                    html: `<span class="text-nexum-400 font-semibold">${escapeHtml(m.trainer)}</span> registró <span class="text-alola-light font-semibold">${escapeHtml(m.name)}</span> (${escapeHtml(m.location)})`
+                }))
+            ].sort((a, b) => b.createdAt - a.createdAt).slice(0, 15);
+
+            document.getElementById('activity-feed').innerHTML = feed.length
+                ? feed.map(f => `<div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-nova-900/60 border border-slate-800/80 text-xs sm:text-sm"><div class="text-slate-200">${f.html}</div><span class="font-mono text-[11px] text-slate-500 shrink-0">${escapeHtml(f.date)}</span></div>`).join('')
+                : '<p class="text-xs text-slate-500">Sin movimientos registrados.</p>';
+        }
+
+        // --- EXPORT JSON & HELPERS ---
+        window.exportJSON = function () {
+            const payload = { sector: 'Sector Nexum — Copa Nébula V8', exportedAt: new Date().toISOString(), posts, itemListings, mts, team, globalLevel };
+            downloadFile(JSON.stringify(payload, null, 2), `respaldo_nexum_${todayStr()}.json`, 'application/json');
+            showToast('Respaldo JSON descargado.', 'success');
+        };
+
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], { type });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+        }
+
+        function todayStr() { return new Date().toISOString().split('T')[0]; }
+        function formatNow() {
+            const d = new Date();
+            return `${d.toISOString().split('T')[0]} ${d.toTimeString().slice(0, 5)}`;
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            confirmCallback = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.getElementById('confirm-accept-btn').onclick = () => {
+                if (confirmCallback) confirmCallback();
+                closeConfirmModal();
+            };
+        }
+
+        window.closeConfirmModal = function () {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            confirmCallback = null;
+        };
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'border-nexum-400/50 bg-nova-900/95 text-nexum-400',
+                error: 'border-rose-500/50 bg-nova-900/95 text-rose-300',
+                info: 'border-alola-gold/50 bg-nova-900/95 text-alola-light'
+            };
+            const icons = { success: 'check-circle-2', error: 'alert-circle', info: 'info' };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-xl text-sm font-medium transition-all duration-300 ${colors[type]}`;
+            toast.innerHTML = `<i data-lucide="${icons[type]}" class="w-4 h-4 shrink-0"></i><span class="text-slate-100">${escapeHtml(message)}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(8px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+    </script>
+</body>
+</html>
